@@ -355,3 +355,80 @@ strong {
 .bolinha-cert.ativa, .bolinha-pro.ativa, .bolinha-exp.ativa {
     background-color: #bbb;
 }
+
+/* Ajustes de largura e de telas pequenas */
+.descricao-cabecalho {
+    columns: 1;
+}
+
+.titulo-experiencia, .titulo-projetos, .titulo-certificados {
+    box-sizing: border-box;
+}
+
+.experiencia-container, .lado-direito-container {
+    flex: 1;
+    min-width: 0;
+}
+
+.colunas-certificados {
+    min-width: 0;
+}
+
+@media (max-width: 900px) {
+    .descricao-container-1, .descricao-container-2 {
+        flex-direction: column;
+    }
+
+    .apresentacao__botao {
+        flex-wrap: wrap;
+    }
+
+    .foto-ia {
+        width: 100%;
+        max-width: 402px;
+    }
+
+    .titulo-projetos {
+        margin-top: 0;
+    }
+
+    .projeto-container {
+        margin-top: 20px;
+    }
+
+    .projeto-item {
+        max-height: none;
+    }
+
+    .colunas-certificados, .certificado-item {
+        flex-direction: column;
+        flex-wrap: wrap;
+    }
+
+    .hard-skills, .titulo-habilidade, .titulo-formacao {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .certificado-item, .certificado-item > div {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .colunas-certificados .facul-item, .colunas-certificados .oracle-item, .colunas-certificados .alura-item,
+    .colunas-certificados .video-item, .colunas-certificados .dio-item, .colunas-certificados .fluencypass-item {
+        columns: 1;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .projeto-item {
+        min-width: 0;
+    }
+
+    .habilidade-projeto {
+        columns: 2;
+    }
+}
