@@ -1,4 +1,4 @@
-// Desenha as peças repetidas da ponte: treliça, pendurais, pilares e torres.
+// Desenha as peças repetidas da ponte: treliça, pendurais e torres.
 {
   const TABULEIRO = 362;
   const TRELICA = 322;
@@ -7,12 +7,9 @@
     return 130 + 680 * t * (1 - t);
   };
 
-  let d = `M120 ${TRELICA}H1320`;
-  for (let x = 120; x < 1320; x += 40) d += `M${x} ${TABULEIRO}L${x + 20} ${TRELICA}L${x + 40} ${TABULEIRO}`;
+  let d = `M0 ${TRELICA}H1440`;
+  for (let x = 0; x < 1440; x += 40) d += `M${x} ${TABULEIRO}L${x + 20} ${TRELICA}L${x + 40} ${TABULEIRO}`;
   for (let x = 500; x < 980; x += 40) d += `M${x} ${alturaDoCabo(x).toFixed(1)}V${TRELICA}`;
-  for (const x of [40, 120, 200, 280, 360, 1080, 1160, 1240, 1320, 1400]) {
-    d += `M${x - 7} ${TABULEIRO}L${x - 12} 444M${x + 7} ${TABULEIRO}L${x + 12} 444`;
-  }
   document.getElementById('aco').innerHTML = `<path d="${d}"/>`;
 
   document.getElementById('torres').innerHTML = [460, 980].map(x => {
