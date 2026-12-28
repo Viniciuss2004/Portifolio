@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -49,23 +49,20 @@
       <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b8290"/><stop offset="1" stop-color="#0d4a5c"/></linearGradient>
       <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#ffd35c"/></linearGradient>
     </defs>
-    <circle cx="720" cy="350" r="150" fill="url(#sol)"/>
-    <path d="M0 352C90 300 170 322 260 340S430 380 580 440H0Z" fill="#e9785a"/>
-    <path d="M1440 214C1360 196 1310 262 1230 268S1100 330 1030 352 920 400 840 440H1440Z" fill="#e9785a"/>
-    <path d="M0 392C80 362 170 372 250 396S330 420 370 440H0Z" fill="#a34a50"/>
-    <path d="M1440 300C1370 292 1300 340 1230 356S1120 402 1070 440H1440Z" fill="#a34a50"/>
+    <g class="centro">
+      <circle cx="720" cy="350" r="150" fill="url(#sol)"/>
+    </g>
+    <g id="morros">
+      <path d="M0 352C90 300 170 322 260 340S430 380 580 440H0Z" fill="#e9785a"/>
+      <path d="M1440 214C1360 196 1310 262 1230 268S1100 330 1030 352 920 400 840 440H1440Z" fill="#e9785a"/>
+      <path d="M0 392C80 362 170 372 250 396S330 420 370 440H0Z" fill="#a34a50"/>
+      <path d="M1440 300C1370 292 1300 340 1230 356S1120 402 1070 440H1440Z" fill="#a34a50"/>
+    </g>
     <rect y="436" width="1440" height="84" fill="url(#agua)"/>
-    <g fill="#ffd35c"><rect x="610" y="446" width="220" height="5" rx="2.5"/><rect x="650" y="462" width="150" height="5" rx="2.5"/><rect x="630" y="480" width="120" height="5" rx="2.5"/><rect x="690" y="498" width="80" height="5" rx="2.5"/></g>
+    <g class="centro"><g fill="#ffd35c"><rect x="610" y="446" width="220" height="5" rx="2.5"/><rect x="650" y="462" width="150" height="5" rx="2.5"/><rect x="630" y="480" width="120" height="5" rx="2.5"/><rect x="690" y="498" width="80" height="5" rx="2.5"/></g></g>
     <g id="aco" fill="none" stroke="#0b2b36" stroke-width="3"></g>
-    <g fill="none" stroke="#0b2b36" stroke-width="8" stroke-linecap="round">
-      <path d="M460 130Q720 470 980 130M460 130Q300 262 120 356M980 130Q1140 262 1320 356"/>
-      <path d="M0 362H1440" stroke-width="11"/>
-    </g>
-    <g id="torres"></g>
-    <g font-size="25" font-weight="700" text-anchor="middle" fill="#0b2b36">
-      <text x="460" y="92">Front-end</text>
-      <text x="980" y="92">Back-end</text>
-    </g>
+    <g id="cabos" fill="none" stroke="#0b2b36" stroke-width="8" stroke-linecap="round"></g>
+    <g id="torres" font-weight="700" text-anchor="middle" fill="#0b2b36"></g>
     <g font-size="21" font-weight="600" text-anchor="middle">
       <g class="ida"><rect x="-82" y="308" width="164" height="42" rx="8" fill="#fff"/><circle cx="-50" cy="352" r="8" fill="#0b2b36"/><circle cx="50" cy="352" r="8" fill="#0b2b36"/><text y="336" fill="#0b2b36">POST /ideia</text></g>
       <g class="volta"><rect x="-82" y="308" width="164" height="42" rx="8" fill="#0b2b36"/><circle cx="-50" cy="352" r="8" fill="#fff"/><circle cx="50" cy="352" r="8" fill="#fff"/><text y="336" fill="#fff">201 no ar</text></g>
@@ -228,6 +225,6 @@
   <p>Vinicius de Andrade Custódio, Florianópolis/SC</p>
   <p><a href="curriculo-vinicius-custodio.pdf" download>Baixar currículo em PDF</a></p>
 </footer>
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
