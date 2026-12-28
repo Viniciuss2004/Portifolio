@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -49,6 +49,45 @@
     <defs>
       <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b8290"/><stop offset="1" stop-color="#0d4a5c"/></linearGradient>
       <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#ffd35c"/></linearGradient>
+      <g id="roda"><circle r="9" fill="#0b2b36"/><circle r="4.5" fill="#dfe7ea"/><path class="giro" d="M-4.5 0H4.5M0 -4.5V4.5" stroke="#47616b" stroke-width="1.6"/></g>
+      <g id="caminhao">
+        <rect x="-110" y="-17" width="196" height="7" fill="#0b2b36"/>
+        <path d="M50 -12V-54Q50 -59 55 -59H73Q79 -59 82 -53L91 -34Q97 -31 97 -25V-12Z" fill="currentColor"/>
+        <path d="M61 -52H72Q75 -52 77 -48L84 -34H61Z" fill="#cdeef2"/>
+        <path d="M58 -28H66" stroke="#0b2b36" stroke-width="2.5"/>
+        <rect x="91" y="-25" width="6" height="7" rx="2" fill="#fff3bf"/><rect x="84" y="-14" width="15" height="5" rx="2" fill="#0b2b36"/>
+        <use href="#roda" x="-84" y="-9"/><use href="#roda" x="-62" y="-9"/><use href="#roda" x="72" y="-9"/>
+      </g>
+      <g id="carro">
+        <path d="M-47 -10V-20Q-47 -25 -40 -26L-27 -28L-15 -41Q-12 -44 -7 -44H9Q14 -44 18 -40L31 -28L42 -25Q48 -23 48 -17V-10Q48 -8 45 -8H-44Q-47 -8 -47 -10Z" fill="currentColor"/>
+        <path d="M-20 -28L-10 -38.5H0V-28ZM5 -28V-38.5H10L22 -28Z" fill="#cdeef2"/>
+        <path d="M2.5 -26V-11M-8 -23H-3M9 -23H14" stroke="#0b2b36" stroke-opacity=".45" stroke-width="2"/>
+        <rect x="42" y="-22" width="6" height="6" rx="2" fill="#fff3bf"/><rect x="-47" y="-22" width="5" height="6" rx="2" fill="#a34a50"/>
+        <use href="#roda" x="-27" y="-9"/><use href="#roda" x="28" y="-9"/>
+      </g>
+      <g id="onibus">
+        <rect x="-76" y="-64" width="152" height="54" rx="8" fill="currentColor"/>
+        <path d="M-76 -30H76V-24H-76Z" fill="#ffd35c"/>
+        <path d="M-68 -55H-46V-36H-68ZM-41 -55H-19V-36H-41ZM-14 -55H8V-36H-14ZM56 -55H70Q76 -55 76 -49V-36H56Z" fill="#cdeef2"/>
+        <path d="M16 -55H48V-11H16ZM32 -55V-11" fill="#cdeef2" stroke="#0b2b36" stroke-width="2.5"/>
+        <rect x="70" y="-21" width="6" height="7" rx="2" fill="#fff3bf"/>
+        <use href="#roda" x="-46" y="-9"/><use href="#roda" x="60" y="-9"/>
+      </g>
+      <g id="moto">
+        <path d="M-19 -9L-8 -22H8L19 -9M8 -22L4 -32H12" fill="none" stroke="#0b2b36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-16 -25H10L5 -13H-8Z" fill="currentColor"/>
+        <path d="M-6 -27L-2 -43L10 -33M-4 -26L6 -20L3 -11" fill="none" stroke="#0d3b4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="2" cy="-52" r="8" fill="currentColor"/><path d="M3 -55H10V-50H3Z" fill="#0b2b36"/>
+        <use href="#roda" x="-19" y="-9"/><use href="#roda" x="19" y="-9"/>
+      </g>
+      <g id="furgao">
+        <path d="M-52 -10V-52Q-52 -58 -46 -58H16Q23 -58 27 -52L38 -34L48 -30Q53 -28 53 -22V-10Z" fill="currentColor"/>
+        <path d="M8 -51H16Q20 -51 22 -48L30 -34H8Z" fill="#cdeef2"/>
+        <path d="M-52 -24H53V-19H-52Z" fill="#ff8a5c"/>
+        <path d="M2 -54V-12" stroke="#47616b" stroke-width="2"/>
+        <rect x="47" y="-27" width="6" height="7" rx="2" fill="#fff3bf"/>
+        <use href="#roda" x="-30" y="-9"/><use href="#roda" x="32" y="-9"/>
+      </g>
     </defs>
     <g class="centro">
       <circle cx="720" cy="350" r="150" fill="url(#sol)"/>
@@ -60,14 +99,16 @@
       <path d="M1440 300C1370 292 1300 340 1230 356S1120 402 1070 440H1440Z" fill="#a34a50"/>
     </g>
     <rect y="436" width="1440" height="84" fill="url(#agua)"/>
-    <g class="centro"><g fill="#ffd35c"><rect x="610" y="446" width="220" height="5" rx="2.5"/><rect x="650" y="462" width="150" height="5" rx="2.5"/><rect x="630" y="480" width="120" height="5" rx="2.5"/><rect x="690" y="498" width="80" height="5" rx="2.5"/></g></g>
+    <g class="centro"><g class="reflexo" fill="#ffd35c"><rect x="610" y="446" width="220" height="5" rx="2.5"/><rect x="650" y="462" width="150" height="5" rx="2.5"/><rect x="630" y="480" width="120" height="5" rx="2.5"/><rect x="690" y="498" width="80" height="5" rx="2.5"/></g></g>
     <g id="aco" fill="none" stroke="#0b2b36" stroke-width="3"></g>
     <g id="cabos" fill="none" stroke="#0b2b36" stroke-width="8" stroke-linecap="round"></g>
     <g id="torres" font-weight="700" text-anchor="middle" fill="#0b2b36"></g>
-    <g font-size="21" font-weight="600" text-anchor="middle">
-      <g class="ida"><rect x="-82" y="308" width="164" height="42" rx="8" fill="#fff"/><circle cx="-50" cy="352" r="8" fill="#0b2b36"/><circle cx="50" cy="352" r="8" fill="#0b2b36"/><text y="336" fill="#0b2b36">POST /ideia</text></g>
-      <g class="volta"><rect x="-82" y="308" width="164" height="42" rx="8" fill="#0b2b36"/><circle cx="-50" cy="352" r="8" fill="#fff"/><circle cx="50" cy="352" r="8" fill="#fff"/><text y="336" fill="#fff">201 no ar</text></g>
-    </g>
+    <g class="centro"><g class="gaivotas" fill="none" stroke="#0b2b36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M612 196q10 -11 18 0q8 -11 18 0M668 160q12 -13 22 0q10 -13 22 0M782 186q9 -10 16 0q7 -10 16 0"/>
+    </g></g>
+    <g class="barco longe"><g transform="translate(0 462) scale(.62)"><path d="M-2 -8V-66L-34 -14Z" fill="#fff3bf"/><path d="M4 -8V-56L28 -14Z" fill="#fff"/><path d="M-40 -8H40L28 8H-28Z" fill="#a34a50"/></g></g>
+    <g class="barco perto"><g transform="translate(0 498)"><path d="M-2 -8V-66L-34 -14Z" fill="#fff"/><path d="M4 -8V-56L28 -14Z" fill="#ffc64a"/><path d="M-40 -8H40L28 8H-28Z" fill="#0b2b36"/><path d="M-52 12H-20M-6 14H46" stroke="#cdeef2" stroke-width="3" stroke-linecap="round" opacity=".7"/></g></g>
+    <g id="transito" font-size="22" font-weight="700" text-anchor="middle"><g id="volta"></g><g id="ida"></g></g>
   </svg>
 </section>
 
@@ -150,6 +191,10 @@
         <p class="links"><a href="https://github.com/Viniciuss2004/bilheteria" target="_blank" rel="noopener">Ver o código da Bilheteria</a></p>
       </li>
       <li>
+        <h3>Skill própria para documentar tarefas</h3>
+        <p>Criei uma skill no Claude Code que lê a tarefa recebida, investiga o código dos sistemas envolvidos e gera o plano de implementação em documento. O que não está claro vira pergunta, antes de eu começar a programar.</p>
+      </li>
+      <li>
         <h3>Claude Code no dia a dia</h3>
         <p>O desenvolvimento assistido por IA faz parte da minha rotina, ao lado de code review, testes e documentação técnica.</p>
       </li>
@@ -206,7 +251,7 @@
 <section class="faixa" id="habilidades">
   <h2>Habilidades</h2>
   <dl class="skills">
-    <div class="inteira"><dt>Inteligência artificial</dt><dd>Desenvolvimento assistido por IA com Claude Code, criação de prompts, extração de dados de documentos</dd></div>
+    <div class="inteira"><dt>Inteligência artificial</dt><dd>Desenvolvimento assistido por IA com Claude Code, criação de skills e prompts, extração de dados de documentos</dd></div>
     <div><dt>Back-end</dt><dd>Java 11 e 21, Spring Boot 3, APIs REST, jOOQ, Maven, iText (PDF), AWS SDK</dd></div>
     <div><dt>Front-end</dt><dd>React, TypeScript, Material UI, Tailwind CSS, Context API, i18n</dd></div>
     <div><dt>Mobile</dt><dd>Apache Cordova (Android), SQLite, funcionamento offline e sincronização</dd></div>
@@ -251,6 +296,6 @@
   <p>Vinicius de Andrade Custódio, Florianópolis/SC</p>
   <p><a href="curriculo-vinicius-custodio.pdf" download>Baixar currículo em PDF</a></p>
 </footer>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

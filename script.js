@@ -45,6 +45,87 @@
     }).join('');
   };
 
+  // Trânsito: cada veículo, cor, velocidade e intervalo é sorteado, em duas faixas de sentidos opostos.
+  const MODELOS = {
+    carro: { peso: 5, tamanho: 96, cores: ['#fff', '#ffc64a', '#1b8290', '#0d3b4a', '#cfdde1'] },
+    caminhao: { peso: 6, tamanho: 212, cores: ['#1b8290', '#0d3b4a', '#ffc64a'] },
+    furgao: { peso: 2, tamanho: 106, cores: ['#fff', '#cfdde1', '#ffc64a'] },
+    onibus: { peso: 2, tamanho: 152, cores: ['#1b8290', '#0d3b4a'] },
+    moto: { peso: 2, tamanho: 58, cores: ['#fff', '#ffc64a', '#a34a50'] },
+  };
+  const FAIXAS = [
+    { grupo: ponte.querySelector('#ida'), sentido: 1, base: 357, escala: 1, bau: '#fff', letras: '#0b2b36', frete: ['POST /ideia', 'GET /projetos', 'PUT /melhoria'] },
+    { grupo: ponte.querySelector('#volta'), sentido: -1, base: 355, escala: 0.9, bau: '#0d3b4a', letras: '#fff', frete: ['201 no ar', '200 OK', '204 feito'] },
+  ];
+  const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const entre = (min, max) => min + Math.random() * (max - min);
+  const umDe = lista => lista[Math.floor(Math.random() * lista.length)];
+
+  const sortearModelo = anterior => {
+    const nomes = Object.keys(MODELOS).filter(nome => nome !== anterior);
+    return umDe(nomes.flatMap(nome => Array(MODELOS[nome].peso).fill(nome)));
+  };
+
+  const montar = (faixa, nome, cor) => {
+    const s = faixa.sentido;
+    const carga = nome !== 'caminhao' ? '' : `
+      <rect x="${s > 0 ? -112 : -46}" y="-70" width="158" height="54" rx="5" fill="${faixa.bau}"/>
+      <rect x="${s > 0 ? -112 : -46}" y="-23" width="158" height="7" fill="${s > 0 ? '#1b8290' : '#ffc64a'}"/>
+      <text x="${-33 * s}" y="-39" fill="${faixa.letras}">${umDe(faixa.frete)}</text>`;
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.innerHTML = `<g transform="translate(0 ${faixa.base}) scale(${faixa.escala})"><use href="#${nome}" transform="scale(${s} 1)" color="${cor}"/>${carga}</g>`;
+    return g;
+  };
+
+  // Põe na faixa o próximo veículo e sorteia quando o seguinte entra.
+  const entrar = (faixa, agora) => {
+    const { largura } = telaEstreita.matches ? COMPACTA : LARGA;
+    const nome = sortearModelo(faixa.anterior?.nome);
+    const { tamanho, cores } = MODELOS[nome];
+    const cor = umDe(cores.filter(c => c !== faixa.anterior?.cor));
+    const percurso = largura + 260;
+    const velocidade = largura === LARGA.largura ? entre(140, 215) : entre(95, 145);
+    let inicio = faixa.proximo;
+    if (faixa.anterior) {
+      // Um veículo mais rápido espera o bastante para não alcançar o da frente antes do fim da ponte.
+      const { velocidade: v, fim, tamanho: t } = faixa.anterior;
+      const espaco = (t + tamanho) / 2 + 24;
+      inicio = Math.max(inicio, faixa.anterior.inicio + espaco / v * 1000, fim + (espaco - percurso) / velocidade * 1000);
+    }
+    const duracao = percurso / velocidade * 1000;
+    faixa.anterior = { nome, cor, tamanho, velocidade, inicio, fim: inicio + duracao };
+    faixa.proximo = inicio + (Math.random() < 0.3 ? entre(200, 900) : entre(2200, 8000));
+    if (inicio + duracao <= agora) return;
+
+    const g = montar(faixa, nome, cor);
+    faixa.grupo.append(g);
+    const [de, ate] = faixa.sentido > 0 ? [-130, largura + 130] : [largura + 130, -130];
+    const viagem = g.animate({ transform: [`translateX(${de}px)`, `translateX(${ate}px)`] }, { duration: duracao, fill: 'both' });
+    viagem.currentTime = agora - inicio;
+    if (semMovimento) viagem.pause();
+    viagem.onfinish = () => g.remove();
+  };
+
+  const PASSADO = 20000;
+  const movimentar = () => {
+    const agora = performance.now();
+    for (const faixa of FAIXAS) {
+      // Na abertura, ou depois de muito tempo em outra aba, recomeça com a ponte já movimentada.
+      if (!(faixa.proximo > agora - PASSADO)) {
+        faixa.grupo.replaceChildren();
+        faixa.anterior = null;
+        faixa.proximo = agora - PASSADO + entre(0, 3000);
+      }
+      while (faixa.proximo <= agora) entrar(faixa, agora);
+    }
+  };
+
   desenhar();
-  telaEstreita.addEventListener('change', desenhar);
+  movimentar();
+  if (!semMovimento) setInterval(movimentar, 250);
+  telaEstreita.addEventListener('change', () => {
+    desenhar();
+    for (const faixa of FAIXAS) faixa.proximo = undefined;
+    movimentar();
+  });
 }

@@ -40,11 +40,19 @@ a { color: inherit; text-underline-offset: 4px; }
 .botao { display: inline-flex; align-items: center; min-height: 50px; padding: 8px 22px; border: 2px solid var(--tinta); border-radius: 8px; font-weight: 700; text-decoration: none; }
 .botao.cheio { background: var(--tinta); color: #fff; }
 .botao:hover { background: #fff; color: var(--tinta); }
-.ponte { --percurso-fim: 1540px; flex: none; width: 100%; height: 31.7vw; display: block; margin-top: auto; font-family: inherit; }
-.ida { animation: ida 16s linear infinite; }
-.volta { animation: volta 16s linear infinite; }
-@keyframes ida { 0% { transform: translateX(-100px); } 48%, 100% { transform: translateX(var(--percurso-fim)); } }
-@keyframes volta { 0%, 50% { transform: translateX(var(--percurso-fim)); } 98%, 100% { transform: translateX(-100px); } }
+.ponte { --largura: 1440px; flex: none; width: 100%; height: 31.7vw; display: block; margin-top: auto; font-family: inherit; }
+.giro { animation: girar .8s linear infinite; }
+.reflexo rect { transform-box: fill-box; transform-origin: center; animation: cintilar 3.4s ease-in-out infinite alternate; }
+.reflexo rect:nth-child(2) { animation-duration: 2.6s; animation-delay: -1.9s; }
+.reflexo rect:nth-child(3) { animation-duration: 3.9s; animation-delay: -2.8s; }
+.reflexo rect:nth-child(4) { animation-duration: 2.9s; animation-delay: -.8s; }
+.barco { animation: navegar 90s linear -38s infinite; }
+.barco.longe { animation-duration: 130s; animation-delay: -30s; animation-direction: reverse; }
+.gaivotas path { animation: planar 7s ease-in-out infinite alternate; }
+@keyframes girar { to { transform: rotate(1turn); } }
+@keyframes navegar { from { transform: translateX(-70px); } to { transform: translateX(calc(var(--largura) + 70px)); } }
+@keyframes cintilar { from { transform: translateX(-16px) scaleX(.62); opacity: .6; } to { transform: translateX(16px) scaleX(1.18); opacity: 1; } }
+@keyframes planar { from { transform: translate(-14px, 5px); } to { transform: translate(16px, -7px); } }
 
 .faixa { padding-block: clamp(52px, 7vw, 96px); }
 .intro { max-width: 42em; margin-top: 14px; font-size: 19px; }
@@ -131,8 +139,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
 
 /* Celular e tablet em pé: a ponte usa o desenho compacto (mesma condição no script.js). */
 @media (max-width: 600px), (max-width: 1000px) and (orientation: portrait) {
-  .ponte { --percurso-fim: 820px; height: 72.3vw; }
-  .ponte :is(.ida, .volta) { animation-duration: 11s; }
+  .ponte { --largura: 720px; height: 72.3vw; }
 }
 
 /* A linha se preenche até o meio da tela conforme a rolagem, e cada bolinha ganha cor
@@ -149,10 +156,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .ida { animation: none; transform: translateX(610px); }
-  .volta { animation: none; transform: translateX(830px); }
-}
-@media (prefers-reduced-motion: reduce) and (max-width: 600px), (prefers-reduced-motion: reduce) and (max-width: 1000px) and (orientation: portrait) {
-  .ida { transform: translateX(270px); }
-  .volta { transform: translateX(450px); }
+  .giro, .gaivotas path, .reflexo rect { animation: none; }
+  .barco { animation: none; transform: translateX(calc(var(--largura) * .36)); }
+  .barco.longe { transform: translateX(calc(var(--largura) * .78)); }
 }
